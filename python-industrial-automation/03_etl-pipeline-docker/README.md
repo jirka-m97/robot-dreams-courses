@@ -38,9 +38,10 @@
 ---
 
 ## Kontrola správného načtení dat
-- monžnost použít Mongo GUI nástroj Studio 3T 
+- možnost použít Mongo GUI nástroj Studio 3T 
 - kontrola správnost dat
 - možnost dotazování
+
 
 
 
