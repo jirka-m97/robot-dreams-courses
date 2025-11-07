@@ -3,7 +3,7 @@
     1) Python skript na ETL proces - zdroj dat CVS
     2) MongoDB kontejner – běžící databázový server - místo pro ukládání dat z CSV
     
-## Vytvoření Docker síte
+## Vytvoření Docker sítě
 - vytvoření Docker sítě pro oba kontejnery (umožní komunikaci mezi oběma kontejnery)
 - příkaz: `docker network create mongo-etl-net`
 
@@ -38,6 +38,7 @@
 - monžnost použít Mongo GUI nástroj Studio 3T 
 - kontrola správnost dat
 - možnost dotazování
+
 
 
 
