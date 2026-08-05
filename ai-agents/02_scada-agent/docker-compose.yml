@@ -1,0 +1,19 @@
+services:
+  langflow:
+    build:
+      context: .
+    image: scada-agent-langflow:1.11.1
+    container_name: scada_langflow
+    ports:
+      - "127.0.0.1:7860:7860"
+    env_file:
+      - .env
+    environment:
+      LANGFLOW_AUTO_LOGIN: "true"
+      LANGFLOW_SKIP_AUTH_AUTO_LOGIN: "true"
+    volumes:
+      - langflow_data:/app/langflow
+    restart: unless-stopped
+
+volumes:
+  langflow_data:

@@ -55,7 +55,6 @@ def convert_speed(kmh: float, unit: str):
     conversions = {
         "mph": kmh * 0.621371,
         "knots": kmh * 0.539957,
-        "meters_per_second": kmh * 0.277778,
     }
     result = conversions.get(unit)
     return {"kmh": kmh, "unit": unit, "result": result}
@@ -175,7 +174,7 @@ tools = [
                     "unit": {
                         "type": "string",
                         "description": "The unit to convert to.",
-                        "enum": ["mph", "knots", "meters_per_second"],
+                        "enum": ["mph", "knots"],
                     },
                 },
                 "required": ["kmh", "unit"],
