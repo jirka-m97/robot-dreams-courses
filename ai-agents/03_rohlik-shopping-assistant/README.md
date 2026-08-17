@@ -58,29 +58,6 @@ flowchart TD
     CP[("MemorySaver<br/>history + paused state")] -.-> A
 ```
 
-### Three key ideas in the code
-
-**a) The tools come from the official MCP server, not from the code**
-
-```python
-client = MultiServerMCPClient(ROHLIK_MCP)
-async with client.session("rohlik") as session:
-    tools = await load_mcp_tools(session)   # ← tools loaded dynamically, zero lines of our own
-```
-
-**b) One MCP session for the whole run — because the cart is state**
-
-If we used `client.get_tools()`, every tool call would open a new MCP session and authenticate again. Keeping a single session open via `async with client.session(...)` ensures the remote cart state remains consistent across sequential calls.
-
-**c) The checkpointer does two things at once**
-
-`MemorySaver()` plus a stable `thread_id`:
-
-- lets the agent be **paused and resumed** (human-in-the-loop)
-- keeps the **conversation history** → the agent remembers what you talked about (you say "and add two more of those" and it knows what "those" means)
-
----
-
 ## 3. Tools from the official MCP server
 
 | Group | Tools |
@@ -131,7 +108,6 @@ kdy mi můžou doručit?
 | `main.py` | System prompt, official MCP configuration via `mcp-remote`, agent assembly, chat loop |
 | `human_input.py` | Rendering the approval dialog in the terminal |
 | `voice_input.py` | Voice input (optional) — microphone → transcription → text |
-| `inspect_mcp.py` | Helper script: prints the tools and info about the MCP server |
 | `pyproject.toml` | Dependencies |
 | `.env.example` | Configuration template (**never** hand in your `.env`) |
 
@@ -151,7 +127,7 @@ It uses the **same OpenAI key** as the agent, so there is nothing else to set up
 
 ---
 
-## 7. ⚠️ Limitations and operational notes
+## 7. Limitations and operational notes
 
 1. **Official MCP server integration:**
    We connect to Rohlik's official endpoint (`https://mcp.rohlik.cz/mcp`) using `mcp-remote` bridge over stdio, passing credentials via custom HTTP headers (`rhl-email` and `rhl-pass`).
@@ -164,9 +140,6 @@ It uses the **same OpenAI key** as the agent, so there is nothing else to set up
 
 4. **Model capability:**
    `gpt-5.4-mini` is recommended (set in `.env` via `OPENAI_MODEL`) to balance speed, cost, and tool-calling precision.
-
-5. **Order minimums:**
-   The minimum order value on Rohlik is 749 CZK for home delivery and 500 CZK for a Rohlik Point.
 
 ---
 
