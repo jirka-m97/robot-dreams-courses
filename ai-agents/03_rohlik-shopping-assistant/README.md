@@ -31,7 +31,6 @@ Assistant: Vložil jsem Mléko Kunín 1,5% (24,90 Kč), 6 vajec z podestýlky
 | **Framework** | LangChain 1.x + LangGraph (`create_agent`, `MemorySaver`, `interrupt`) |
 | **Agent type** | **ReAct** — `create_agent()` builds the classic ReAct loop: the model reasons → picks a tool → reads the result → repeats until it has an answer |
 | **Tools** | **Dynamic MCP tools from official Rohlik endpoint** — not a single hand-written tool |
-| **"Consider MCP instead of framework-specific tools"** | Met literally: the tools are loaded at runtime through `langchain-mcp-adapters` via the official Rohlik MCP bridge. There is not one `@tool` in the codebase |
 | **Answers questions through an LLM** | OpenAI `gpt-5.4-mini` via `ChatOpenAI` |
 | **Extra** | Human-in-the-loop approval (`HumanInTheLoopMiddleware`) before anything touches the cart |
 
