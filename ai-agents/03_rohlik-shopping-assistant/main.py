@@ -16,10 +16,7 @@ from human_input import get_human_decisions
 
 load_dotenv()
 
-
-# ============================================================================
 # 1) SYSTEM PROMPT - the agent's "job description"
-# ============================================================================
 
 SYSTEM_PROMPT = """\
 Jsi nákupní asistent pro české online potraviny Rohlik.cz.
@@ -48,8 +45,6 @@ Hranice, které nesmíš překročit:
 """
 
 # 2) ROHLIK MCP SERVER SETUP
-
-# 2) ROHLIK MCP SERVER SETUP (Oficiální remote bridge přes npx)
 
 ROHLIK_MCP = {
     "rohlik": {
