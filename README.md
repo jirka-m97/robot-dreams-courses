@@ -2,7 +2,6 @@
 
 Homework and projects from my robot_dreams courses.
 Each course has its own folder and every project has its own README.
-The full commit history of the original repositories is preserved.
 
 ## Courses
 
@@ -39,8 +38,3 @@ robot-dreams-courses/
 Projects that call external APIs read their keys from a local `.env` file, which is
 never committed. Where a project has a `.env.example`, copy it to `.env` and fill in
 your own values.
-
-## Origin
-
-This repository merges the former repositories `AI_agents` and
-`rd_python_industry_auto`. Code was only moved into folders, not changed.
