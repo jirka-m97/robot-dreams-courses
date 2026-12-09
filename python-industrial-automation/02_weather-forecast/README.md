@@ -1,24 +1,21 @@
-# 02 – Weather forecast viewer
+# Weather forecast viewer
 
-Fetches a weather forecast for Kladno (Czech Republic) from the
-[Tomorrow.io](https://www.tomorrow.io/) API, saves it to `kladno_forecast.csv` and
-plots temperature, humidity, wind speed and precipitation in four subplots with a
-shared time axis. The chart is also saved as a 300 dpi PNG (`kladno_forecast.png`).
+Downloads a weather forecast for Kladno from the Tomorrow.io API and saves it to
+`kladno_forecast.csv`. It then plots temperature, humidity, wind speed and precipitation
+under each other on a shared time axis and saves the chart as `kladno_forecast.png`.
+The location, the forecast length (120 hours) and the time step (1 hour) are set at the
+top of the script.
 
-Location, forecast length (default 120 hours) and time step (default 1 hour) are
-set at the top of the script.
+Install the libraries:
 
-## Run
+```
+pip install requests python-dotenv pandas seaborn matplotlib
+```
 
-1. Install the dependencies:
-   ```bash
-   pip install requests python-dotenv pandas seaborn matplotlib
-   ```
-2. Create a `.env` file next to the script:
-   ```
-   API_KEY = "your_api_key"
-   ```
-3. Run:
-   ```bash
-   python weather_forecast.py
-   ```
+Create a `.env` file next to the script with your key:
+
+```
+API_KEY = "your_api_key"
+```
+
+Then run `python weather_forecast.py`.

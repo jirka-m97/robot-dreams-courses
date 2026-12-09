@@ -1,40 +1,24 @@
-# robot_dreams – course projects
+# robot_dreams course projects
 
-Homework and projects from my robot_dreams courses.
-Each course has its own folder and every project has its own README.
+Homework from two robot_dreams courses. Every project has its own folder with a README.
 
-## Courses
+## AI agents (2026)
 
-### [AI agents](ai-agents/) (2026)
+- [01_llm-unit-converter](ai-agents/01_llm-unit-converter/): unit conversion through
+  tool calling with the OpenAI API.
+- [02_scada-agent](ai-agents/02_scada-agent/): a LangFlow agent that answers questions
+  about time series from a building monitoring system.
+- [03_rohlik-shopping-assistant](ai-agents/03_rohlik-shopping-assistant/): a ReAct agent
+  in LangChain/LangGraph that fills a Rohlik.cz shopping cart and asks before every change.
 
-| # | Project | Tech |
-|---|---------|------|
-| 01 | [LLM Unit Converter](ai-agents/01_llm-unit-converter/): tool/function calling with an LLM | Python, OpenAI API |
-| 02 | [SCADA Agent](ai-agents/02_scada-agent/): conversational agent over building-monitoring time series | LangFlow, Docker, InfluxDB API |
-| 03 | [Rohlik shopping assistant](ai-agents/03_rohlik-shopping-assistant/): ReAct agent that fills a shopping cart, with human approval | Python, LangChain, LangGraph |
+## Python for industrial automation (Sep-Nov 2025)
 
-### [Python for industrial automation](python-industrial-automation/) (Sep–Nov 2025)
+- [01_robot-trajectory-viewer](python-industrial-automation/01_robot-trajectory-viewer/):
+  3D trajectory of a robotic arm from a binary tracking stream (Plotly, Dash).
+- [02_weather-forecast](python-industrial-automation/02_weather-forecast/): forecast from
+  the Tomorrow.io API, saved to CSV and plotted.
+- [03_etl-pipeline-docker](python-industrial-automation/03_etl-pipeline-docker/): a Python
+  ETL script that loads a CSV into MongoDB, each running in its own Docker container.
 
-| # | Project | Tech |
-|---|---------|------|
-| 01 | [Robot arm 3D trajectory viewer](python-industrial-automation/01_robot-trajectory-viewer/): live 3D view of a binary tracking stream | Python, Plotly, Dash |
-| 02 | [Weather forecast viewer](python-industrial-automation/02_weather-forecast/): API fetch, CSV export and charts | Python, Tomorrow.io API, pandas, Seaborn |
-| 03 | [Industrial ETL pipeline](python-industrial-automation/03_etl-pipeline-docker/): CSV → MongoDB in two Docker containers | Python, Docker, MongoDB |
-
-## Repository structure
-
-```
-robot-dreams-courses/
-├── ai-agents/
-│   ├── 01_llm-unit-converter/
-│   ├── 02_scada-agent/
-│   └── 03_rohlik-shopping-assistant/
-└── python-industrial-automation/
-    ├── 01_robot-trajectory-viewer/
-    ├── 02_weather-forecast/
-    └── 03_etl-pipeline-docker/
-```
-
-Projects that call external APIs read their keys from a local `.env` file, which is
-never committed. Where a project has a `.env.example`, copy it to `.env` and fill in
-your own values.
+API keys go into a local `.env` file, which is not part of the repository. Where there is
+a `.env.example`, copy it to `.env` and fill in your own keys.
