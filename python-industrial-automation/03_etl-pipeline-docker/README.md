@@ -1,49 +1,60 @@
-# Industriální ETL pipeline - praktické cvičení (RoboDreams)
-- Vytvořte dva Docker kontejnery komunikující přes sdílenou síť v rámci Docker app:
-    1) Python skript na ETL proces - zdroj dat CVS
-    2) MongoDB kontejner – běžící databázový server - místo pro ukládání dat z CSV
+# 03 – Industrial ETL pipeline (Docker + MongoDB)
+
+Practical exercise from the robot_dreams course: two Docker containers that
+communicate over a shared Docker network.
+
+1. **Python ETL script** (`src/csv_etl.py`) – reads the source CSV
+   (`Concrete_Data.csv`), adds timestamps and metadata and loads the data in batches.
+2. **MongoDB container** – a running database server that stores the data from the
+   CSV in a time-series collection.
+
 ---
 
-## Vytvoření Docker sítě
-- vytvoření Docker sítě pro oba kontejnery (umožní komunikaci mezi oběma kontejnery)
-- příkaz: `docker network create mongo-etl-net`
----
+## 1. Create a Docker network
 
-## Vytvoření Mongo databáze
-- uložiště dat z CSV souboru
-**Příkaz:**
-`docker run -v ./data:/app/data --network="mongo-etl-net" -d -p 27017:27017 --name "mongo-etl-db" mongo:latest`
+The network lets the two containers talk to each other:
 
-    - Spustí kontejner **mongo-etl-db** z image `mongo:latest`  
-    - Běží na pozadí (`-d`)  
-    - Je připojen do sítě **mongo-etl-net**  
-    - Otevírá port **27017** (MongoDB)  
----
+```bash
+docker network create mongo-etl-net
+```
 
-## Vytvoření image z Python skriptu
-- nejprve vytvoříme vlastní Docker image s názvem **csv_etl_loader** pomocí příkazu  
-  `docker build -t csv_etl_loader .` (musí být spuštěn v terminálu VS Code ve chvíli, kdy se nacházíme ve správné cestě — tedy ve složce, kde leží soubor **Dockerfile**)
-- proces sestavení načte instrukce z **Dockerfile**
-    - (např. jaká verze Pythonu se použije, jaké knihovny se nainstalují a který skript se spouští)
-  - Protože oba kontejnery běží ve stejné Docker síti, stačí v Dockerfile nastavit:
-`ENV MONGO_HOST=mongo-etl-db` a není nutné používat žádnou IP adresu — Docker automaticky rozpozná kontejner podle jeho názvu.
-- soubor **Dockerfile** by měl být umístěn ve stejné úrovni jako složka **src**, aby bylo možné snadno kopírovat zdrojové soubory do image
-- všechny zdrojové skripty a závislosti (např. `csv_etl.py` a `requirements.txt`) jsou umístěny ve složce **src**
-- po úspěšném buildu se v seznamu image (docker images) objeví nový záznam s názvem **csv_etl_loader**
----
+## 2. Start the MongoDB database
 
-## Spuštění image
-- po úspěšném sestavení image **csv_etl_loader** spustíme kontejner příkazem  
-  `docker run --rm --name "elt_script" --network="mongo-etl-net" -v ./data:/app/data csv_etl_loader`
----
+```bash
+docker run -v ./data:/app/data --network="mongo-etl-net" -d -p 27017:27017 --name "mongo-etl-db" mongo:latest
+```
 
-## Kontrola správného načtení dat
-- možnost použít Mongo GUI nástroj Studio 3T 
-- kontrola správnost dat
-- možnost dotazování
+- starts the **mongo-etl-db** container from the `mongo:latest` image
+- runs in the background (`-d`)
+- is connected to the **mongo-etl-net** network
+- exposes port **27017** (MongoDB)
 
+## 3. Build the image with the Python script
 
+Run in the folder that contains the `Dockerfile`:
 
+```bash
+docker build -t csv_etl_loader .
+```
 
+- the build follows the instructions in the `Dockerfile` (Python version, libraries
+  to install, script to run)
+- because both containers share one Docker network, the `Dockerfile` only sets
+  `ENV MONGO_HOST=mongo-etl-db` – no IP address is needed, Docker resolves the
+  container by its name
+- the `Dockerfile` sits next to the `src` folder, so the source files are easy to
+  copy into the image
+- all source code and dependencies (`csv_etl.py`, `requirements.txt`) are in `src/`
+- after a successful build, `docker images` lists a new image **csv_etl_loader**
 
+## 4. Run the ETL container
 
+```bash
+docker run --rm --name "elt_script" --network="mongo-etl-net" -v ./data:/app/data csv_etl_loader
+```
+
+## 5. Check the loaded data
+
+- use a MongoDB GUI such as Studio 3T
+- check that the data is correct
+- run queries over the collection
